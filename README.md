@@ -97,7 +97,7 @@ let weight = TimeSeries(name: "Weight", data: points)
 ```
 
 - **Order:** readings can be in any order.
-- **Names:** each series' name labels it in the header and callout, and also identifies it, so keep names unique within a chart.
+- **Names:** each series' name labels it in the header and callout, beside a dot in its colour, and also identifies it, so keep names unique within a chart.
 - **Threads:** the model types are `Sendable` and `nonisolated`, so you can build them on any thread, such as in a HealthKit query's completion handler.
 
 Charts pick up new data passed to them later, keeping the selected range and scroll position:

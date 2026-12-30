@@ -53,7 +53,12 @@ final class ContributionPresenter {
     var weeksVisible: Int = 16 {
         didSet {
             guard weeksVisible != oldValue else { return }
-            updateChunk()
+            // Charts holds the newest week on screen at the trailing edge, so the leading edge is
+            // what moves. Without this the header would still describe the old number of weeks.
+            scrollPosition = max(
+                fullDomain.lowerBound,
+                Self.weeksBack(weeksVisible - oldValue, from: scrollPosition, calendar: calendar)
+            )
         }
     }
 
@@ -205,7 +210,8 @@ final class ContributionPresenter {
         let start = visibleStart
         let end = min(
             calendar.date(byAdding: .day, value: 1, to: calendar.startOfDay(for: endDate)) ?? endDate,
-            start.addingTimeInterval(visibleLength)
+            // Calendar weeks, not seconds: a clock change in between makes one an hour out.
+            Self.weeksBack(-weeksVisible, from: start, calendar: calendar)
         )
         guard start < end else { return nil }
         let days = calendar.dateComponents([.day], from: start, to: end).day ?? 0

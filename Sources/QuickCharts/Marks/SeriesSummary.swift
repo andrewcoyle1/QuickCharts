@@ -15,6 +15,8 @@ struct SeriesSummary: View {
     /// Shown after each value, e.g. "steps". Empty for none.
     var unit: String = ""
     var valueFormat: FloatingPointFormatStyle<Double> = .number.precision(.fractionLength(1))
+    /// The series' colour dot, growing with the name beside it.
+    @ScaledMetric(relativeTo: .callout) private var dotSize: CGFloat = 8
 
     var body: some View {
         VStack(alignment: .leading, spacing: 4) {
@@ -48,9 +50,16 @@ struct SeriesSummary: View {
         EqualWidthHStack {
             ForEach(rows) { row in
                 VStack(alignment: .leading, spacing: 6) {
-                    Text(row.series.name)
-                        .font(.callout)
-                        .foregroundStyle(row.color)
+                    // The colour is on the dot, not the name: most series colours are too light to
+                    // read as text on a light background.
+                    HStack(spacing: 5) {
+                        Circle()
+                            .fill(row.color)
+                            .frame(width: dotSize, height: dotSize)
+                        Text(row.series.name)
+                            .foregroundStyle(Color.primary)
+                    }
+                    .font(.callout)
                     HStack(alignment: .lastTextBaseline, spacing: 4) {
                         Text(row.point.value, format: valueFormat)
                             .font(.title2)

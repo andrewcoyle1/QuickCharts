@@ -125,9 +125,8 @@ public struct ContributionChart: View {
         if let summary = presenter.rangeSummary {
             SeriesSummary(
                 rows: [summary.row],
-                footer: Text("Days Logged, \(TimeScale.month.rangeDescription(summary.dates))"),
-                unit: summary.label,
-                valueFormat: .number.precision(.fractionLength(0))
+                footer: Text("Days Logged, \(TimeScale.month.rangeDescription(summary.dates))", bundle: .module),
+                measure: Measure(unit: summary.label, format: .number.precision(.fractionLength(0)))
             )
             .padding(8)
             .opacity(presenter.isSelecting ? 0 : 1)
@@ -223,8 +222,7 @@ public struct ContributionChart: View {
             SeriesSummary(
                 rows: [presenter.selectionRow].compactMap { $0 },
                 footer: Text(selection.date.formatted(Self.calloutDateFormat)),
-                unit: presenter.configuration.unit,
-                valueFormat: presenter.configuration.valueFormat
+                measure: presenter.configuration.measure
             )
         }
     }
@@ -235,9 +233,8 @@ public struct ContributionChart: View {
 
     /// What VoiceOver reads for a day: its value and unit, or that nothing was logged.
     private func accessibilityValue(for cell: ContributionCell) -> String {
-        guard let value = cell.value, value > 0 else { return "No data" }
-        let formatted = value.formatted(presenter.configuration.valueFormat)
-        return presenter.configuration.unit.isEmpty ? formatted : "\(formatted) \(presenter.configuration.unit)"
+        guard let value = cell.value, value > 0 else { return String(localized: "No Data", bundle: .module) }
+        return presenter.configuration.measure.written(value)
     }
 
     /// The week a square sits in, which is the column it fills.

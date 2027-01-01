@@ -12,9 +12,7 @@ import SwiftUI
 struct SeriesSummary: View {
     let rows: [SelectionRow]
     let footer: Text
-    /// Shown after each value, e.g. "steps". Empty for none.
-    var unit: String = ""
-    var valueFormat: FloatingPointFormatStyle<Double> = .number.precision(.fractionLength(1))
+    var measure = Measure()
     /// The series' colour dot, growing with the name beside it.
     @ScaledMetric(relativeTo: .callout) private var dotSize: CGFloat = 8
 
@@ -39,7 +37,7 @@ struct SeriesSummary: View {
         VStack(alignment: .leading, spacing: 6) {
             Text(" ")
                 .font(.callout)
-            Text("No Data")
+            Text("No Data", bundle: .module)
                 .font(.title2)
                 .fontWeight(.bold)
                 .foregroundStyle(.secondary)
@@ -61,18 +59,19 @@ struct SeriesSummary: View {
                     }
                     .font(.callout)
                     HStack(alignment: .lastTextBaseline, spacing: 4) {
-                        Text(row.point.value, format: valueFormat)
+                        Text(row.point.value, format: measure.format)
                             .font(.title2)
                             .fontWeight(.bold)
                             .monospacedDigit()
                         Group {
                             if let band = row.band {
                                 VStack {
-                                    Text(band.upper, format: valueFormat)
-                                    Text(band.lower, format: valueFormat)
+                                    Text(band.upper, format: measure.format)
+                                    Text(band.lower, format: measure.format)
                                 }
                                 .font(.caption2)
                             }
+                            let unit = measure.unit(for: row.point.value)
                             if !unit.isEmpty {
                                 Text(unit)
                             }
@@ -87,7 +86,7 @@ struct SeriesSummary: View {
                 // than each number on its own.
                 .accessibilityElement(children: .ignore)
                 .accessibilityLabel(row.series.name)
-                .accessibilityValue(row.accessibilityValue(unit: unit, format: valueFormat))
+                .accessibilityValue(row.accessibilityValue(measure))
             }
         }
     }
@@ -95,7 +94,7 @@ struct SeriesSummary: View {
 
 #Preview {
     List {
-        SeriesSummary(rows: SelectionRow.mocks, footer: Text("Hey"), unit: "kcal")
+        SeriesSummary(rows: SelectionRow.mocks, footer: Text("Hey"), measure: Measure(unit: "kcal"))
         SeriesSummary(rows: [], footer: Text("14 – 20 Sep 2026"))
     }
 }

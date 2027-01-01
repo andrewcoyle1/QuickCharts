@@ -252,12 +252,12 @@ struct AccessibilityTests {
 
     @Test func valueWithUnit() {
         let format = FloatingPointFormatStyle<Double>.number.precision(.fractionLength(1)).locale(Locale(identifier: "en_US"))
-        #expect(row(value: 7.6, band: nil).accessibilityValue(unit: "kcal", format: format) == "7.6 kcal")
+        #expect(row(value: 7.6, band: nil).accessibilityValue(Measure(unit: "kcal", format: format)) == "7.6 kcal")
     }
 
     @Test func valueWithBand() {
         let format = FloatingPointFormatStyle<Double>.number.precision(.fractionLength(0)).locale(Locale(identifier: "en_US"))
-        #expect(row(value: 7, band: 5...10).accessibilityValue(unit: "", format: format) == "7, from 5 to 10")
+        #expect(row(value: 7, band: 5...10).accessibilityValue(Measure(format: format)) == "7, from 5 to 10")
     }
 }
 

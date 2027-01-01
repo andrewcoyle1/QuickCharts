@@ -25,13 +25,13 @@ public struct ContributionLegend: View {
     public init(
         color: Color = .green,
         style: ContributionStyle = ContributionStyle(),
-        lowLabel: String = "Less",
-        highLabel: String = "More"
+        lowLabel: String? = nil,
+        highLabel: String? = nil
     ) {
         self.color = color
         self.style = style
-        self.lowLabel = lowLabel
-        self.highLabel = highLabel
+        self.lowLabel = lowLabel ?? String(localized: "Less", bundle: .module)
+        self.highLabel = highLabel ?? String(localized: "More", bundle: .module)
     }
 
     public var body: some View {
@@ -51,7 +51,7 @@ public struct ContributionLegend: View {
         .font(.caption2)
         .foregroundStyle(.secondary)
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel("Key: \(lowLabel) to \(highLabel), in \(style.levels) steps")
+        .accessibilityLabel(Text("Key: \(lowLabel) to \(highLabel), in \(style.levels) steps", bundle: .module))
     }
 }
 

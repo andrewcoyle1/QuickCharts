@@ -125,9 +125,8 @@ final class ChartPresenter {
     var highlightDescription: String? {
         let points = highlightPoints
         guard !points.isEmpty else { return nil }
-        let unit = configuration.unit.isEmpty ? "" : " \(configuration.unit)"
         return points
-            .map { "\($0.series), \($0.value.formatted(configuration.valueFormat))\(unit)" }
+            .map { "\($0.series), \(configuration.measure.written($0.value))" }
             .joined(separator: ". ") + "."
     }
 
@@ -330,8 +329,7 @@ final class ChartPresenter {
             dateFormat: scale.bucket == .hour
                 ? .dateTime.weekday().day().month().hour()
                 : .dateTime.weekday().day().month().year(),
-            unit: configuration.unit,
-            valueFormat: configuration.valueFormat
+            measure: configuration.measure
         )
     }
 
@@ -372,7 +370,7 @@ final class ChartPresenter {
         }
         let label = switch configuration.summary {
         case .combined: aggregation.label
-        case .dailyAverage: "Daily Average"
+        case .dailyAverage: String(localized: "Daily Average", bundle: .module)
         }
         // Like Health, name the whole range on screen, including empty future days.
         return RangeSummary(rows: rows, label: label, dates: start..<end)

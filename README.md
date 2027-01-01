@@ -30,6 +30,7 @@ Every part can be configured.
 - **Rows that highlight:** value rows under the chart mark their readings on it when tapped, and a "Show More" sheet keeps the chart pinned above more rows, like Health's detail screens.
 - **Live data:** pass new data in and the chart redraws, keeping its range and scroll position.
 - **Accessibility:** a VoiceOver audio graph and data table, and header figures read as sentences.
+- **Localized:** the charts' own words are in English and Spanish. Pass series names and units already translated.
 - **Tested:** unit tests cover the aggregation, bucketing, calendar and wording logic, including daylight-saving weeks and 12- and 24-hour locales.
 
 ## Requirements
@@ -170,6 +171,7 @@ Every setting of `ChartConfiguration` has a default, so pass only the ones you n
 | `aggregation` | `.average` | How readings are combined into each bucket and the callout: `.average`, `.sum`, `.range` or `.none` |
 | `summary` | `.combined` | What the header shows: the readings on screen combined (`.combined`), or each day's figure averaged (`.dailyAverage`) |
 | `unit` | none | Shown after each value, e.g. `"steps"` or `"BPM"` |
+| `singularUnit` | none | Shown instead of `unit` after a value written as 1, e.g. `"set"`. Leave it out for units that don't change, such as `"kg"` |
 | `valueFormat` | one decimal place | How values are written in the header and callout |
 | `availableScales` | all five | The ranges the picker offers, always in D, W, M, 6M, Y order. With only one, the picker is hidden |
 | `initialScale` | `.week` | The range the chart opens on. If it isn't available, the chart opens on the first range that is |

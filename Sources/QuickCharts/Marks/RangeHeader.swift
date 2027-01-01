@@ -18,8 +18,7 @@ struct RangeHeader: View {
             SeriesSummary(
                 rows: summary.rows,
                 footer: footer(for: summary),
-                unit: presenter.configuration.unit,
-                valueFormat: presenter.configuration.valueFormat
+                measure: presenter.configuration.measure
             )
             .padding(8) // matches the callout's padding so the text lines up
             .opacity(presenter.isSelecting ? 0 : 1)

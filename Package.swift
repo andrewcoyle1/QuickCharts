@@ -14,12 +14,13 @@ let swiftSettings: [SwiftSetting] = [
 
 let package = Package(
     name: "QuickCharts",
+    defaultLocalization: "en",
     platforms: [.iOS(.v18)],
     products: [
         .library(name: "QuickCharts", targets: ["QuickCharts"]),
     ],
     targets: [
-        .target(name: "QuickCharts", swiftSettings: swiftSettings),
+        .target(name: "QuickCharts", resources: [.process("Resources")], swiftSettings: swiftSettings),
         .testTarget(name: "QuickChartsTests", dependencies: ["QuickCharts"], swiftSettings: swiftSettings),
     ]
 )

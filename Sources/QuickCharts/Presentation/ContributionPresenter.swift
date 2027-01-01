@@ -227,7 +227,7 @@ final class ContributionPresenter {
             band: nil,
             color: color
         )
-        return RangeSummary(row: row, label: "of \(days) days", dates: start..<end)
+        return RangeSummary(row: row, label: String(localized: "of \(days) days", bundle: .module), dates: start..<end)
     }
 
     /// The selected day as a header row, for the callout. Nil on a day with nothing logged, so the

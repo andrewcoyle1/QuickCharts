@@ -17,6 +17,17 @@ public nonisolated enum TimeScale: String, CaseIterable, Identifiable, Sendable 
     case year = "Y"
     
     public var id: Self { self }
+
+    /// Its letter in the picker.
+    var label: String {
+        switch self {
+        case .day: String(localized: "D", bundle: .module, comment: "Time scale: a day")
+        case .week: String(localized: "W", bundle: .module, comment: "Time scale: a week")
+        case .month: String(localized: "M", bundle: .module, comment: "Time scale: a month")
+        case .sixMonths: String(localized: "6M", bundle: .module, comment: "Time scale: six months")
+        case .year: String(localized: "Y", bundle: .module, comment: "Time scale: a year")
+        }
+    }
     
     /// The calendar period containing `date` that one screen shows: its day, week, month, half-year
     /// (Jan–Jun or Jul–Dec) or year. The chart opens on the current one, like Health.

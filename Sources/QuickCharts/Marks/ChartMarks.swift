@@ -248,8 +248,7 @@ struct HighlightPoints: ChartContent {
     let bucket: Calendar.Component
     /// The chart's side-by-side slots, if it has them, so each dot sits on its own series' mark.
     let slots: SeriesSlots?
-    let unit: String
-    let valueFormat: FloatingPointFormatStyle<Double>
+    let measure: Measure
 
     var body: some ChartContent {
         ForEach(points) { point in
@@ -267,13 +266,13 @@ struct HighlightPoints: ChartContent {
                 spacing: 4,
                 overflowResolution: AnnotationOverflowResolution(x: .fit(to: .chart), y: .fit(to: .chart))
             ) {
-                Text(point.value, format: valueFormat)
+                Text(point.value, format: measure.format)
                     .font(.subheadline)
                     .fontWeight(.bold)
                     .foregroundStyle(point.color)
             }
             .accessibilityLabel(point.series)
-            .accessibilityValue(unit.isEmpty ? point.value.formatted(valueFormat) : "\(point.value.formatted(valueFormat)) \(unit)")
+            .accessibilityValue(measure.written(point.value))
         }
     }
 

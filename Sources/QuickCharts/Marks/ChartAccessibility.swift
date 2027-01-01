@@ -18,23 +18,22 @@ struct TimeSeriesChartDescriptor: AXChartDescriptorRepresentable {
     let dates: ClosedRange<Date>
     let values: ClosedRange<Double>
     let dateFormat: Date.FormatStyle
-    let unit: String
-    let valueFormat: FloatingPointFormatStyle<Double>
+    let measure: Measure
 
     func makeChartDescriptor() -> AXChartDescriptor {
         let xAxis = AXNumericDataAxisDescriptor(
-            title: String(localized: "Date"),
+            title: String(localized: "Date", bundle: .module),
             range: dates.lowerBound.timeIntervalSinceReferenceDate...dates.upperBound.timeIntervalSinceReferenceDate,
             gridlinePositions: []
         ) { [dateFormat] in
             Date(timeIntervalSinceReferenceDate: $0).formatted(dateFormat)
         }
         let yAxis = AXNumericDataAxisDescriptor(
-            title: unit.isEmpty ? String(localized: "Value") : unit,
+            title: measure.unit.isEmpty ? String(localized: "Value", bundle: .module) : measure.unit,
             range: values,
             gridlinePositions: []
-        ) { [unit, valueFormat] in
-            unit.isEmpty ? $0.formatted(valueFormat) : "\($0.formatted(valueFormat)) \(unit)"
+        ) { [measure] in
+            measure.written($0)
         }
         return AXChartDescriptor(
             title: title,
@@ -57,11 +56,12 @@ struct TimeSeriesChartDescriptor: AXChartDescriptorRepresentable {
 
 extension SelectionRow {
     /// "7.6 kcal, from 6.6 to 8.6": what VoiceOver reads for this series in the header or callout.
-    func accessibilityValue(unit: String, format: FloatingPointFormatStyle<Double>) -> String {
-        func written(_ value: Double) -> String {
-            unit.isEmpty ? value.formatted(format) : "\(value.formatted(format)) \(unit)"
-        }
-        guard let band else { return written(point.value) }
-        return String(localized: "\(written(point.value)), from \(band.lower.formatted(format)) to \(band.upper.formatted(format))")
+    func accessibilityValue(_ measure: Measure) -> String {
+        let value = measure.written(point.value)
+        guard let band else { return value }
+        return String(
+            localized: "\(value), from \(band.lower.formatted(measure.format)) to \(band.upper.formatted(measure.format))",
+            bundle: .module
+        )
     }
 }

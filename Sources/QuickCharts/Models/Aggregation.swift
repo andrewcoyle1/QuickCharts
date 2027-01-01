@@ -22,9 +22,9 @@ public nonisolated enum Aggregation: Sendable {
     /// Names the combined figure in the header.
     var label: String {
         switch self {
-        case .average, .none: "Average"
-        case .sum: "Total"
-        case .range: "Range"
+        case .average, .none: String(localized: "Average", bundle: .module)
+        case .sum: String(localized: "Total", bundle: .module)
+        case .range: String(localized: "Range", bundle: .module)
         }
     }
 

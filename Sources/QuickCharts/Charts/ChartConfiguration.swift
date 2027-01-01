@@ -29,6 +29,10 @@ public nonisolated struct ChartConfiguration: Sendable {
     /// Shown after each value, e.g. "steps" or "BPM". Empty for none.
     public var unit: String = ""
 
+    /// Shown instead of `unit` after a value written as 1, e.g. "set" where `unit` is "sets". Empty to
+    /// use `unit` there too, as for "kg".
+    public var singularUnit: String = ""
+
     /// How values (and band bounds) are written in the header and callout.
     public var valueFormat: FloatingPointFormatStyle<Double> = .number.precision(.fractionLength(1))
 
@@ -57,6 +61,7 @@ public nonisolated struct ChartConfiguration: Sendable {
         aggregation: Aggregation = .average,
         summary: Summary = .combined,
         unit: String = "",
+        singularUnit: String = "",
         valueFormat: FloatingPointFormatStyle<Double> = .number.precision(.fractionLength(1)),
         availableScales: Set<TimeScale> = Set(TimeScale.allCases),
         initialScale: TimeScale = .week,
@@ -68,6 +73,7 @@ public nonisolated struct ChartConfiguration: Sendable {
         self.aggregation = aggregation
         self.summary = summary
         self.unit = unit
+        self.singularUnit = singularUnit
         self.valueFormat = valueFormat
         self.availableScales = availableScales
         self.initialScale = initialScale
@@ -75,5 +81,12 @@ public nonisolated struct ChartConfiguration: Sendable {
         self.goal = goal
         self.height = height
         self.accessibilityTitle = accessibilityTitle
+    }
+}
+
+extension ChartConfiguration {
+    /// How this chart writes a value and its unit.
+    nonisolated var measure: Measure {
+        Measure(unit: unit, singularUnit: singularUnit, format: valueFormat)
     }
 }

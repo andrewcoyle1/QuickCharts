@@ -74,10 +74,12 @@ struct TimeSeriesChart<Marks: ChartContent>: View {
     }
 
     private var timeScalePicker: some View {
-        Picker("Time scale", selection: $presenter.scale) {
+        Picker(selection: $presenter.scale) {
             ForEach(presenter.scales) { scale in
-                Text(scale.rawValue).tag(scale)
+                Text(scale.label).tag(scale)
             }
+        } label: {
+            Text("Time scale", bundle: .module)
         }
         .pickerStyle(.segmented)
     }
@@ -92,8 +94,7 @@ struct TimeSeriesChart<Marks: ChartContent>: View {
                 points: presenter.highlightPoints,
                 bucket: presenter.bucket,
                 slots: presenter.traits.placesSeriesSideBySide ? presenter.seriesSlots : nil,
-                unit: presenter.configuration.unit,
-                valueFormat: presenter.configuration.valueFormat
+                measure: presenter.configuration.measure
             )
         }
         .chartForegroundStyleScale(domain: presenter.data.map(\.name), range: presenter.markColors)
@@ -121,8 +122,7 @@ struct TimeSeriesChart<Marks: ChartContent>: View {
             SeriesSummary(
                 rows: selection.rows,
                 footer: presenter.scale.bucketLabel(for: selection.date),
-                unit: presenter.configuration.unit,
-                valueFormat: presenter.configuration.valueFormat
+                measure: presenter.configuration.measure
             )
         }
         .chartXAxis {

@@ -140,7 +140,9 @@ private struct ChartMoreSheet<Chart: View, Rows: View>: View {
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .topBarLeading) {
-                    Button("Close", systemImage: "xmark") { dismiss() }
+                    Button { dismiss() } label: {
+                        Label { Text("Close", bundle: .module) } icon: { Image(systemName: "xmark") }
+                    }
                 }
             }
         }
